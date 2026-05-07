@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dicom_screen.dart';
 import 'beneficios_screen.dart';
 import 'reclamos_screen.dart';
@@ -11,6 +13,11 @@ class HomeScreen extends StatelessWidget {
   static const _navy = Color(0xFF0D1B2A);
   static const _cardBg = Color(0xFF1A2E45);
 
+  Future<void> _logout(BuildContext context) async {
+    await Supabase.instance.client.auth.signOut();
+    if (context.mounted) context.go('/login');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,6 +28,18 @@ class HomeScreen extends StatelessWidget {
               expandedHeight: 140,
               pinned: true,
               backgroundColor: _navy,
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.receipt_long_rounded),
+                  tooltip: 'Transacciones',
+                  onPressed: () => context.go('/transacciones'),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.logout_rounded),
+                  tooltip: 'Cerrar sesión',
+                  onPressed: () => _logout(context),
+                ),
+              ],
               flexibleSpace: FlexibleSpaceBar(
                 titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
                 title: Column(
